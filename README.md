@@ -1,4 +1,5 @@
 # ZyN7: a web browser and its JavaScript engine, written in Oberon on a phone
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24756580.svg)](https://doi.org/10.5281/zenodo.24756580)
 
 ZyN7 is a web browser written in Oberon‑07 and compiled on a Samsung Galaxy A15 with **Byz7** (OLL2, an Oberon‑07 → LLVM compiler that runs on the phone), without a desktop computer. It is the browser that used to be called **Ozana**. Since version 25 of Ozana it runs the pages' JavaScript in its own engine, also called **ZyN7**, so the browser now carries the engine's name.
 

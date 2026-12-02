@@ -1,0 +1,12 @@
+const a = [5, 3, 8, 1];
+console.log(a.map(x => x * 2), a.filter(x => x > 2), a.reduce((s, x) => s + x, 0));
+console.log(a.indexOf(8), a.includes(3), a.join("-"), a.slice(1, 3), a.concat([9, 10]));
+a.push(7); console.log(a.pop(), a.shift(), a, a.length);
+a.unshift(0); console.log(a);
+console.log([3, 1, 10, 2].sort(), [3, 1, 10, 2].sort((x, y) => x - y));
+console.log([1, 2, 3].reverse(), [1, [2, 3], [4]].flat());
+console.log([1, 2, 3].some(x => x > 2), [1, 2, 3].every(x => x > 2), [1, 2, 3].find(x => x > 1), [1, 2, 3].findIndex(x => x > 5));
+const sp = [1, 2, 3, 4, 5]; const rem = sp.splice(1, 2, "a", "b", "c"); console.log(sp, rem);
+let sum = 0; [1, 2, 3].forEach((v, i) => { sum += v * i; }); console.log(sum);
+console.log(Array.isArray([]), Array.isArray({}), [1, 2, 3].at(-1), new Array(3).length, Array(1, 2));
+console.log(Math.max(...[4, 9, 2]), [..."abc"]);

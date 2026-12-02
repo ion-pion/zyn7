@@ -1,0 +1,25 @@
+<html><head><title>W</title></head><body>
+<p id="a">inainte</p>
+<script>document.write('<p id="w">scris <b>de script</b></p>');</script>
+<p id="c">dupa</p>
+<div id="h" onclick="console.log('inline', event.type, this.id); return false">apasa</div>
+<a id="lnk" href="https://example.com/real">real</a>
+<script>
+console.log(document.getElementById('w').textContent, document.getElementById('w').nextElementSibling.id);
+console.log(document.body.querySelectorAll('p').length);
+var ps = document.getElementsByTagName('p'); console.log(ps.length, ps[1].id);
+document.getElementById('h').click();
+console.log(location.href, location.host, location.pathname, location.search, location.hash, location.protocol);
+console.log(typeof navigator.language, typeof localStorage);
+localStorage.setItem('k', 'v'); console.log(localStorage.getItem('k'), localStorage.getItem('z'));
+console.log(encodeURIComponent('a b&c/ă'), decodeURIComponent('a%20b%26'));
+console.log(document.querySelectorAll('p:first-child').length, document.querySelector('a[href^="https"]').id);
+console.log(document.querySelector('a[href$="real"]').textContent, document.querySelectorAll('[id]').length);
+var e = document.createElement('div'); e.id = 'x'; e.className = 'y z';
+console.log(e.outerHTML);
+try { document.getElementById('nope').textContent = 'x'; } catch (err) { console.log('caught', err.name); }
+document.getElementById('nope').remove();
+console.log('not here');
+</script>
+<script>console.log('the next script still runs');</script>
+</body></html>

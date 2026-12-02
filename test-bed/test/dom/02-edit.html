@@ -1,0 +1,26 @@
+<html><body>
+<div id="box" style="color: red; background-color: blue">a <span>b</span> c</div>
+<div id="out"></div>
+<script>
+var box = document.getElementById('box');
+console.log(box.style.color, box.style.backgroundColor);
+box.style.display = 'none';
+console.log(box.style.display);
+var out = document.getElementById('out');
+out.innerHTML = '<p class="x">Unu</p><p>Doi <i>trei</i></p>';
+console.log(out.children.length, out.firstElementChild.className, out.lastChild.textContent);
+console.log(out.innerHTML);
+out.classList.add('k'); out.classList.add('m'); out.classList.remove('k');
+console.log(out.className, out.classList.contains('m'), out.classList.toggle('z'), out.className);
+out.setAttribute('data-user-id', '42');
+console.log(out.getAttribute('data-user-id'), out.dataset.userId, out.hasAttribute('nope'), out.getAttribute('nope'));
+var b = document.createElement('b'); b.append('x', 'y'); out.prepend(b);
+console.log(out.firstChild.tagName, out.firstChild.textContent, out.childNodes.length);
+out.querySelector('i').remove();
+console.log(out.textContent);
+var c = out.cloneNode(true); console.log(c.innerHTML === out.innerHTML, c.parentNode);
+out.insertAdjacentHTML('beforeend', '<em>end</em>');
+console.log(out.lastElementChild.tagName, out.querySelector('p > i'), out.querySelectorAll('p').length);
+console.log(out.closest('body').tagName, out.matches('div#out.m'), document.body.contains(out));
+</script>
+</body></html>

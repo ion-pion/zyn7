@@ -1,0 +1,15 @@
+const m = new Map([['a', 1], ['b', 2]]);
+m.set('c', 3).set('a', 10); m.set(1, 'one'); m.set('1', 'string one');
+console.log(m.size, m.get('a'), m.get(1), m.get('1'), m.has('b'), m.has('z'), m.get('z'));
+m.delete('b'); console.log(m.size, [...m.keys()].join(','), [...m.values()].join(','));
+for (const [k, v] of m) console.log('entry', k, v);
+m.forEach((v, k) => console.log('each', k, v));
+console.log(m);
+const s = new Set([3, 1, 3, 2, 1]); s.add(4).add(1);
+console.log(s.size, [...s].join(','), s.has(2), s.has(9), s instanceof Set, m instanceof Map, s instanceof Map);
+s.delete(3); console.log(Array.from(s).map(x => x * 10).join(' '), s);
+const words = 'zana zana ozana pion zana pion'.split(' ');
+const counts = new Map(); for (const w of words) counts.set(w, (counts.get(w) || 0) + 1);
+console.log([...counts.entries()].map(([w, c]) => w + ':' + c).join(' '), new Set(words).size);
+const o = {}; const objs = new Map([[o, 'obj']]); console.log(objs.get(o), objs.get({}), new Set('abca').size);
+m.clear(); console.log(m.size, new Map().size, new Set());

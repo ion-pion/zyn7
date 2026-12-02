@@ -1,0 +1,19 @@
+<html><body>
+<nav><ul class="menu"><li class="item first"><a href="/a">A</a></li><li class="item"><a href="/b" class="act">B</a></li></ul></nav>
+<main><article data-id="7"><h2>T1</h2><p>p1</p></article><article data-id="8"><h2>T2</h2><p class="lead">p2</p><p>p3</p></article></main>
+<table><tr><td>1<td>2<tr><td>3<td>4</table>
+<dl><dt>t<dd>d<dt>t2<dd>d2</dl>
+<script>
+console.log(document.querySelectorAll('ul.menu > li').length, document.querySelectorAll('nav a').length);
+console.log(document.querySelector('li.item.first a').textContent, document.querySelector('.act').getAttribute('href'));
+console.log(document.querySelectorAll('article p').length, document.querySelectorAll('article > p.lead').length);
+console.log(document.querySelector('[data-id="8"] h2').textContent, document.querySelectorAll('h2, .lead').length);
+console.log(document.querySelectorAll('td').length, document.querySelectorAll('tr').length, document.querySelectorAll('dd').length);
+console.log(document.querySelector('main article:last-child p').textContent);
+console.log(document.getElementsByClassName('item').length, document.getElementsByClassName('item first').length);
+const arts = [...document.querySelectorAll('article')].map(a => a.dataset.id).join(',');
+console.log(arts, document.querySelector('p').parentElement.tagName);
+document.querySelectorAll('p').forEach((p, i) => p.textContent = 'P' + i);
+console.log(document.querySelector('main').textContent);
+</script>
+</body></html>

@@ -1,0 +1,4 @@
+#!/bin/bash
+# obsc: compile/run with the lenient oberonc into build/sc (for Scanteie)
+R=$(cd "$(dirname "$0")/.." && pwd)
+OZ_BUILD=$R/build/sc OZ_OBERONC=${OZ_OBERONC:-oberonc/out} "$R/env/ob" "$@"

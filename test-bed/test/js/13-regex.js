@@ -1,0 +1,15 @@
+const s = 'Ozana 2026-12-01, Pion 42 si Byz7 7';
+console.log(/\d+/.test(s), /^oz/i.test(s), /xyz/.test(s));
+console.log(s.match(/\d+/g).join(','), s.match(/(\d{4})-(\d\d)-(\d\d)/).slice(1).join('/'));
+console.log(s.replace(/\d+/g, n => '[' + n + ']'));
+console.log(s.replace(/(\w+) (\d+)/, '$2 $1'), s.search(/Pion/));
+console.log('a, b;c  d'.split(/[,;\s]+/).join('|'), 'x1y22z'.split(/\d+/).length);
+const re = /(\w)(\d)/g; let m, out = [];
+while ((m = re.exec('a1 b2 c3')) !== null) out.push(m[1] + m[2] + '@' + m.index);
+console.log(out.join(' '), re.lastIndex);
+console.log('aaa'.replace(/a*?/g, '-'), 'abcabc'.replace(/b/g, 'X'), 'Hello World'.replace(/o/g, '0'));
+console.log(/(a|b)+c/.exec('xxababc')[0], /colou?r/.test('color'), /^\s*$/.test('   '), /\bcat\b/.test('a cat!'));
+console.log(/(?:ab)+/.exec('ababab')[0], /a(?=b)/.exec('acab').index, /a(?!b)/.exec('abac').index, /(\w)\1/.exec('hello')[0]);
+console.log(new RegExp('o+', 'g').test('foo'), String(/a\/b/g), 'Ș-ț'.replace(/-/, '+'));
+console.log([...'a1b2'.matchAll(/[a-z](\d)/g)].map(m => m[1]).join(''), 'CamelCaseWord'.replace(/([A-Z])/g, ' $1').trim());
+console.log('  trim me  '.replace(/^\s+|\s+$/g, '') + '!', /[^aeiou]+/.exec('strength')[0], 'x'.match(/y/));

@@ -1,0 +1,46 @@
+{
+  "title": "ZyN7: a web browser and its own JavaScript engine, written in Oberon-07 on an Android phone",
+  "upload_type": "software",
+  "description": "<p>ZyN7 is a web browser written in Oberon-07 and compiled on a Samsung Galaxy A15 with Byz7 (OLL2, an Oberon-07 to LLVM compiler that runs on the phone), without a desktop computer. It continues Ozana, now named after its own JavaScript engine.</p><p>The engine ZyN7 is a tree-walking JavaScript interpreter in Oberon with its own garbage collector: closures, classes with extends, super, getters and private fields, regular expressions, Promise and async/await, Map and Set, JSON. The page module adds the DOM, events and timers, scripts from other sites, fetch (with await, also in tap handlers, by running the page again with the answers ready and replaying the taps), and the CSS that hides or shows parts of a page (style elements, stylesheet files, @media for a phone).</p><p>The browser has its own HTTPS (TLS 1.3 and X.509 checks in Oberon), unpacks gzip/DEFLATE in Oberon, decodes JPEG, PNG, GIF and WEBP in Oberon, and plays free films in its own player. A test bed on the JVM compares the engine with node (16 of 16 programs) and the page module with jsdom (7 of 7 pages).</p>",
+  "creators": [
+    {
+      "name": "Paraschiv, Ion",
+      "affiliation": "Jahbalon Research, Iași"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Claude (Anthropic)",
+      "type": "Other"
+    }
+  ],
+  "keywords": [
+    "Oberon-07",
+    "web browser",
+    "JavaScript engine",
+    "interpreter",
+    "DOM",
+    "CSS",
+    "fetch",
+    "async/await",
+    "Android",
+    "LLVM",
+    "Byz7",
+    "OLL2",
+    "TLS 1.3",
+    "HTTPS",
+    "gzip",
+    "DEFLATE",
+    "mobile development"
+  ],
+  "license": "MIT",
+  "language": "eng",
+  "version": "1",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24500142",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}

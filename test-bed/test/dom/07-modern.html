@@ -1,0 +1,20 @@
+<html><body><ul id="l"></ul><p id="s"></p>
+<script>
+class List {
+  #items = [];
+  constructor(el) { this.el = el; }
+  add(t) { this.#items.push(t); const li = document.createElement('li'); li.textContent = t.replace(/\s+/g, ' ').trim(); this.el.append(li); return this; }
+  get size() { return this.#items.length; }
+}
+const list = new List(document.getElementById('l'));
+list.add('  unu ').add('doi   trei').add('patru');
+console.log(list.size, document.querySelectorAll('#l li').length, document.getElementById('l').textContent);
+async function load() {
+  const data = await Promise.resolve({ title: 'Stire', n: 3 });
+  document.getElementById('s').textContent = `${data.title}: ${data.n}`;
+  return data.n;
+}
+load().then(n => console.log('loaded', n, document.getElementById('s').textContent));
+document.addEventListener('DOMContentLoaded', async () => { const v = await load(); console.log('ready', v); });
+console.log(/^[\w.]+@\w+\.\w+$/.test('pion@jahbalon.com'), 'a-b_c'.split(/[-_]/).length);
+</script></body></html>

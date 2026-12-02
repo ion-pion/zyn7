@@ -1,0 +1,21 @@
+#!/bin/bash
+# ob: the virtual test bed's compiler. Compiles Oberon modules (in the order given) with oberonc, the same compiler
+# Eula Oberon carries on the phone, with Fisier, Ceas and Out as Byz7 has them. INTEGER is 32 bits here, as in OLL.
+#   env/ob A.Mod B.Mod ...      compile (into build/)
+#   env/ob -run Mod             run module Mod (its body), in the folder HOME (OZ_HOME, default build/home)
+R=$(cd "$(dirname "$0")/.." && pwd)
+OB=${OZ_OBERONC:-oberonc/out}; export OBERON_BIN="$OB"
+B="${OZ_BUILD:-$R/build}"; mkdir -p "$B" "$B/home"
+quiet() { grep -v -e "^Picked up" ; }
+if [ ! -f "$B/Fisier.smb" ] || [ "$R/env/java/Fisier.java" -nt "$B/Fisier.class" ] || [ "$R/env/java/Ceas.java" -nt "$B/Ceas.class" ]; then
+  javac -nowarn -d "$B" "$R/env/java/"*.java 2>&1 | quiet
+  (cd "$B" && java -cp "$OB" oberonc "$B" "$R/env/def/Fisier.Mod" "$R/env/def/Ceas.Mod") 2>&1 | quiet
+fi
+if [ "$1" = "-run" ]; then
+  export OZ_HOME="${OZ_HOME:-$B/home}"
+  java -Xss64m -cp "$OB:$B" "$2" 2>&1 | quiet
+  exit ${PIPESTATUS[0]}
+fi
+A=(); for f in "$@"; do A+=("$(cd "$(dirname "$f")" && pwd)/$(basename "$f")"); m=$(basename "$f" .Mod); rm -f "$B/$m.smb"; done   # a new interface is allowed
+cd "$B"; out=$(java -cp "$OB:$B" oberonc "$B" "${A[@]}" 2>&1 | quiet); echo -n "$out"; [ -n "$out" ] && echo
+[ -z "$out" ]

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><title>Proba</title></head>
+<body>
+<h1 id="t">Salut</h1>
+<p class="a b">Unu <b>doi</b> &amp; trei</p>
+<ul id="l"><li>x<li>y<li class="b">z</ul>
+<script>
+const h = document.getElementById('t');
+console.log(h.tagName, h.textContent, h.id);
+h.textContent = 'Buna, Pion';
+console.log(document.querySelector('h1').innerHTML);
+const p = document.querySelector('p.a');
+console.log(p.className, p.textContent, p.children.length, p.childNodes.length);
+console.log(p.innerHTML);
+const lis = document.querySelectorAll('#l li');
+console.log(lis.length, lis[2].className, lis[0].textContent);
+console.log(document.querySelectorAll('.b').length);
+console.log(document.title);
+document.title = 'Alt titlu';
+console.log(document.title, document.body.tagName, document.head.tagName, document.documentElement.tagName);
+const li = document.createElement('li'); li.textContent = 'nou'; document.getElementById('l').appendChild(li);
+console.log(document.getElementById('l').children.length, li.parentNode.id, li.previousElementSibling.textContent);
+console.log(document.getElementById('l').lastElementChild === li, li.nextElementSibling);
+console.log(typeof document.getElementById('nu'), document.getElementById('nu'));
+</script>
+</body></html>

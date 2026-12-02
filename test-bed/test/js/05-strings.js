@@ -1,0 +1,10 @@
+const s = "  Ozana, o zana  ";
+console.log(s.trim(), s.trim().toUpperCase(), s.length, s.indexOf("zana"), s.trim().split(", "));
+console.log("abc".charAt(1), "abc".charCodeAt(0), "a-b-c".split("-"), "abc".split(""), "x".repeat(3));
+console.log("hello world".replace("o", "0"), "hello world".replaceAll("o", "0"), "abc".slice(-2), "abcdef".substring(4, 1));
+console.log("5".padStart(3, "0"), "ab".padEnd(4, "."), "Abc".startsWith("Ab"), "Abc".endsWith("c"), "abc".includes("d"));
+const name = "Pion", n = 3;
+console.log(`Hello ${name}, ${n + 4} files, ${[1, 2]}`);
+console.log(String(12), Number("42"), Number("4.5"), Number("x"), parseInt("42px"), parseFloat("3.5kg"), parseInt("ff", 16));
+console.log((255).toString(16), (3.14159).toFixed(2), (10).toFixed(1), String.fromCharCode(79, 122));
+console.log("a,b".concat("!", 1), "abc"[1], "abc".at(-1));

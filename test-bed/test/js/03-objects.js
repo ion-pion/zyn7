@@ -1,0 +1,17 @@
+const o = { a: 1, b: "two", c: [1, 2, 3], d: { e: true } };
+console.log(o.a, o.b, o.c[1], o.d.e, o["b"]);
+o.f = 42; delete o.a;
+console.log(Object.keys(o), "a" in o, "f" in o);
+console.log(o);
+const p = { ...o, g: null };
+console.log(JSON.stringify(p));
+const { b, c: [first, ...others], z = 9 } = o;
+console.log(b, first, others, z);
+const arr = [3, 1, 2];
+const [m, n] = arr;
+console.log(m, n, arr.length);
+let s = 0; for (const k in { x: 1, y: 2, z: 3 }) s++; console.log(s);
+for (const v of [10, 20]) console.log(v);
+const key = "dyn"; const q = { [key + 1]: 5 }; console.log(q.dyn1);
+console.log(JSON.stringify({ a: [1, { b: 2 }], s: "q\"uote" }));
+console.log(JSON.stringify([1, 2], null, 2));

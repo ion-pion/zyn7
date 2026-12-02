@@ -1,0 +1,16 @@
+<html><body><div id="keep"></div>
+<script>
+const keep = document.getElementById('keep');
+let made = 0;
+for (let i = 0; i < 60000; i++) {
+  const d = document.createElement('div');
+  d.className = 'c' + (i % 10); d.setAttribute('data-n', String(i));
+  d.innerHTML = '<span>' + i + '</span><b>x</b>';
+  d.addEventListener('click', () => made++);
+  if (i % 5000 === 0) keep.appendChild(d);
+  made++;
+}
+console.log(made, keep.children.length, keep.lastElementChild.dataset.n, keep.firstElementChild.querySelector('span').textContent);
+console.log(keep.textContent.length, document.querySelectorAll('#keep .c0').length);
+let s = ''; for (const c of keep.children) s += c.getAttribute('data-n') + ','; console.log(s);
+</script></body></html>

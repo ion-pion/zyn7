@@ -1,0 +1,22 @@
+<html><body>
+<button id="b">Apasa</button>
+<p id="n">0</p>
+<ul id="list"><li data-k="1">a</li><li data-k="2">b</li></ul>
+<script>
+let n = 0;
+document.getElementById('b').addEventListener('click', function (e) {
+  n++; document.getElementById('n').textContent = String(n); console.log('click', e.type, e.target.id, this.id);
+});
+document.getElementById('list').addEventListener('click', e => {
+  console.log('list got', e.target.tagName, e.target.dataset.k, e.currentTarget.id);
+});
+document.addEventListener('DOMContentLoaded', () => console.log('ready', document.readyState));
+window.addEventListener('load', () => console.log('load', document.readyState));
+setTimeout(() => console.log('timer 20'), 20);
+setTimeout(() => console.log('timer 10'), 10);
+const id = setTimeout(() => console.log('never'), 15); clearTimeout(id);
+document.getElementById('b').click();
+document.querySelector('li[data-k="2"]').click();
+console.log('end of script', n);
+</script>
+</body></html>

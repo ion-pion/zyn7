@@ -1,0 +1,13 @@
+diff --git a/src/OJB.Mod b/src/OJB.Mod
+index f7ac7b1..dd5de59 100644
+--- a/src/OJB.Mod
++++ b/src/OJB.Mod
+@@ -191,7 +191,7 @@ MODULE OJB;
+       END ;
+       x := x.next
+     END ;
+-    IF i # 0 THEN OJS.MarkAppend("Unused: ", err) END
++    (* lax copy for the test bed: OLL does not stop on unused names *)
+   END CheckUnused;
+ 
+   PROCEDURE CloseScope*;
